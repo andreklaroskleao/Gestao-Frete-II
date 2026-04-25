@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Caminhoneiro | FreteHub</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <aside class="sidebar driver">
+    <a class="brand" href="index.html">FreteHub</a>
+    <nav>
+      <a href="#perfil">Perfil</a>
+      <a href="#veiculos">Veículos</a>
+      <a href="#fretes-disponiveis">Fretes</a>
+      <a href="#minhas-candidaturas">Candidaturas</a>
+    </nav>
+    <button id="logoutBtn" class="logout">Sair</button>
+  </aside>
+
+  <main class="dashboard">
+    <section id="perfil" class="page-header">
+      <p class="eyebrow">Acesso do caminhoneiro</p>
+      <h1 id="welcomeTitle">Meu painel</h1>
+      <p>Cadastre seus veículos, encontre fretes disponíveis e acompanhe suas candidaturas.</p>
+    </section>
+
+    <section class="cards">
+      <article><span>Meus veículos</span><strong id="myVehiclesCount">0</strong></article>
+      <article><span>Fretes disponíveis</span><strong id="availableFreightsCount">0</strong></article>
+      <article><span>Minhas candidaturas</span><strong id="myApplicationsCount">0</strong></article>
+    </section>
+
+    <section id="veiculos" class="panel">
+      <h2>Cadastrar veículo</h2>
+      <form id="vehicleForm" class="grid-form">
+        <input id="plate" placeholder="Placa" required />
+        <input id="model" placeholder="Modelo" required />
+        <input id="year" type="number" placeholder="Ano" required />
+        <select id="type" required>
+          <option value="">Tipo</option>
+          <option>Truck</option>
+          <option>Toco</option>
+          <option>Carreta</option>
+          <option>VUC</option>
+          <option>Baú</option>
+          <option>Graneleiro</option>
+          <option>Prancha</option>
+        </select>
+        <input id="capacity" type="number" placeholder="Capacidade kg" required />
+        <button type="submit">Adicionar veículo</button>
+      </form>
+      <p id="vehicleMessage" class="message"></p>
+      <div id="vehiclesList" class="list compact"></div>
+    </section>
+
+    <section id="fretes-disponiveis" class="panel">
+      <div class="section-row">
+        <h2>Fretes disponíveis</h2>
+        <input id="freightSearch" placeholder="Buscar origem, destino ou carga" />
+      </div>
+      <div id="availableFreightsList" class="list"></div>
+    </section>
+
+    <section id="minhas-candidaturas" class="panel">
+      <h2>Minhas candidaturas</h2>
+      <div id="myApplicationsList" class="list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/caminhoneiro.js"></script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel do Gestor | FreteHub</title>
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="index.html">FreteHub</a>
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#novo-frete">Novo frete</a>
+      <a href="#fretes">Fretes</a>
+      <a href="#caminhoneiros">Caminhoneiros</a>
+    </nav>
+    <button id="logoutBtn" class="logout">Sair</button>
+  </aside>
+
+  <main class="dashboard">
+    <section id="dashboard" class="page-header">
+      <p class="eyebrow">Acesso do gestor</p>
+      <h1>Controle da operação de fretes</h1>
+      <p>Cadastre fretes, acompanhe candidaturas e visualize caminhoneiros cadastrados.</p>
+    </section>
+
+    <section class="cards">
+      <article><span>Fretes abertos</span><strong id="openFreights">0</strong></article>
+      <article><span>Candidaturas</span><strong id="applicationsCount">0</strong></article>
+      <article><span>Caminhoneiros</span><strong id="driversCount">0</strong></article>
+      <article><span>Veículos</span><strong id="vehiclesCount">0</strong></article>
+    </section>
+
+    <section id="novo-frete" class="panel">
+      <h2>Novo frete</h2>
+      <form id="freightForm" class="grid-form">
+        <input id="origin" placeholder="Origem" required />
+        <input id="destination" placeholder="Destino" required />
+        <input id="cargoType" placeholder="Tipo de carga" required />
+        <input id="weight" type="number" min="0" placeholder="Peso em kg" required />
+        <input id="price" type="number" min="0" placeholder="Valor do frete R$" required />
+        <input id="deadline" type="date" required />
+        <select id="vehicleType" required>
+          <option value="">Tipo de veículo</option>
+          <option>Truck</option>
+          <option>Toco</option>
+          <option>Carreta</option>
+          <option>VUC</option>
+          <option>Baú</option>
+          <option>Graneleiro</option>
+          <option>Prancha</option>
+        </select>
+        <textarea id="description" placeholder="Descrição e observações"></textarea>
+        <button type="submit">Publicar frete</button>
+      </form>
+      <p id="formMessage" class="message"></p>
+    </section>
+
+    <section id="fretes" class="panel">
+      <div class="section-row">
+        <h2>Fretes cadastrados</h2>
+        <select id="statusFilter">
+          <option value="todos">Todos</option>
+          <option value="aberto">Abertos</option>
+          <option value="em_andamento">Em andamento</option>
+          <option value="finalizado">Finalizados</option>
+        </select>
+      </div>
+      <div id="freightsList" class="list"></div>
+    </section>
+
+    <section id="caminhoneiros" class="panel">
+      <h2>Caminhoneiros cadastrados</h2>
+      <div id="driversList" class="list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="js/gestor.js"></script>
+</body>
+</html>
